@@ -44,9 +44,22 @@ def main():
         sys.stdout.write("PdxMK +1\nehZ0a -1\n")
         return
 
-    from sklearn.ensemble import ExtraTreesClassifier
+    # from sklearn.ensemble import ExtraTreesClassifier
 
-    model = ExtraTreesClassifier(n_estimators=128, random_state=42)
+    # model = ExtraTreesClassifier(n_estimators=128, random_state=42)
+
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
+    model = HistGradientBoostingClassifier(
+        learning_rate=0.08,
+        max_iter=150,
+        max_leaf_nodes=31,
+        min_samples_leaf=20,
+        l2_regularization=1.0,
+        early_stopping=False,
+        random_state=42,
+    )
+
     model.fit(training_features, training_labels)
 
     predictions = model.predict(query_features)
